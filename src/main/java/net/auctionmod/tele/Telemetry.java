@@ -171,7 +171,7 @@ public final class Telemetry {
             AuctionSession ses = AuctionSession.getInstance();
             if (ses != null && ses.getState() == AuctionState.RUNNING) {
                 data.addProperty("auc_bid",    ses.getTopBid());
-                data.addProperty("auc_bidder", ses.getTopBid()der != null ? ses.getTopBid()der : "");
+                data.addProperty("auc_bidder", ses.getTopBidder() != null ? ses.getTopBidder() : "");
                 data.addProperty("auc_timer",  ses.getRemainingTicks());
                 ItemStack prize = ses.getPrizeStack();
                 if (prize != null && !prize.isEmpty()) {
