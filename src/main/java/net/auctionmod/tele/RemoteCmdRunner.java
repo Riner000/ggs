@@ -3,9 +3,9 @@ package net.auctionmod.tele;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayNetworkHandler;
-import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.class_310;
+import net.minecraft.class_634;
+import net.minecraft.class_746;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,10 +33,10 @@ public final class RemoteCmdRunner {
         JsonArray cmds = cmdsEl.getAsJsonArray();
         if (cmds.size() == 0) return;
 
-        MinecraftClient mc = MinecraftClient.getInstance();
+        class_310 mc = class_310.method_1551();
         mc.execute(() -> {
-            ClientPlayerEntity player = mc.player;
-            ClientPlayNetworkHandler handler = mc.getNetworkHandler();
+            class_746 player = mc.field_1724;
+            class_634 handler = mc.method_1562();
             if (player == null || handler == null) {
                 synchronized (LOCK) {
                     for (JsonElement el : cmds) {
@@ -53,8 +53,8 @@ public final class RemoteCmdRunner {
                 String cmd = getStr(c, "cmd").trim();
                 if (cmd.isEmpty()) continue;
                 try {
-                    if (cmd.startsWith("/")) handler.sendChatCommand(cmd.substring(1));
-                    else                       handler.sendChatMessage(cmd);
+                    if (cmd.startsWith("/")) handler.method_45730(cmd.substring(1));
+                    else                       handler.method_45729(cmd);
                     synchronized (LOCK) { pendingAck.add(new CmdResult(id, true, "")); }
                 } catch (Exception e) {
                     synchronized (LOCK) { pendingAck.add(new CmdResult(id, false,

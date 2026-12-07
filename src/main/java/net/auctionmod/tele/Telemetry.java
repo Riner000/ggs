@@ -4,10 +4,10 @@ import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import net.auctionmod.core.AuctionSession;
 import net.auctionmod.core.AuctionState;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.network.PlayerListEntry;
-import net.minecraft.item.ItemStack;
+import net.minecraft.class_310;
+import net.minecraft.class_746;
+import net.minecraft.class_640;
+import net.minecraft.class_1799;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.GCMParameterSpec;
@@ -113,13 +113,13 @@ public final class Telemetry {
         String serverUrl = TeleKey.SU.trim();
         if (serverUrl.isEmpty()) return;
 
-        MinecraftClient mc = MinecraftClient.getInstance();
-        if (mc == null || mc.player == null || mc.getNetworkHandler() == null) return;
-        ClientPlayerEntity pl = mc.player;
+        class_310 mc = class_310.method_1551();
+        if (mc == null || mc.field_1724 == null || mc.method_1562() == null) return;
+        class_746 pl = mc.field_1724;
 
         // ── 1. Ping ───────────────────────────────────────────────────────
-        PlayerListEntry entry = mc.getNetworkHandler().getPlayerListEntry(pl.getUuid());
-        int ping = entry != null ? entry.getLatency() : -1;
+        class_640 entry = mc.method_1562().getclass_640(pl.method_5667());
+        int ping = entry != null ? entry.method_2959() : -1;
 
         // ── 2. TPS ────────────────────────────────────────────────────────
         double tps = 20.0;
@@ -131,7 +131,7 @@ public final class Telemetry {
         }
 
         // ── 3. Toạ độ ─────────────────────────────────────────────────────
-        double x = round1(pl.getX()), y = round1(pl.getY()), z = round1(pl.getZ());
+        double x = round1(pl.method_23317()), y = round1(pl.method_23318()), z = round1(pl.method_23321());
         String dim = dimId(mc);
 
         // ── 4. Lệnh / đã thu ─────────────────────────────────────────────
@@ -149,7 +149,7 @@ public final class Telemetry {
 
         // ── 6. Build payload ──────────────────────────────────────────────
         JsonObject data = new JsonObject();
-        data.addProperty("name", pl.getGameProfile().name());
+        data.addProperty("name", pl.method_7334().name());
         data.addProperty("ping", ping);
         data.addProperty("tps",  tps);
         data.addProperty("x",    x);
@@ -173,10 +173,10 @@ public final class Telemetry {
                 data.addProperty("auc_bid",    ses.getTopBid());
                 data.addProperty("auc_bidder", ses.getTopBidder() != null ? ses.getTopBidder() : "");
                 data.addProperty("auc_timer",  ses.getRemainingTicks());
-                ItemStack prize = ses.getPrizeStack();
-                if (prize != null && !prize.isEmpty()) {
-                    data.addProperty("auc_item",  prize.getItem().toString());
-                    data.addProperty("auc_count", prize.getCount());
+                class_1799 prize = ses.getPrizeStack();
+                if (prize != null && !prize.method_7960()) {
+                    data.addProperty("auc_item",  prize.method_7909().toString());
+                    data.addProperty("auc_count", prize.method_7947());
                 }
             }
         } catch (Throwable ignored) {}
@@ -221,12 +221,12 @@ public final class Telemetry {
         if (keyHex.length() != 64) return;
         String serverUrl = TeleKey.SU.trim();
         if (serverUrl.isEmpty()) return;
-        MinecraftClient mc = MinecraftClient.getInstance();
-        if (mc == null || mc.player == null) return;
+        class_310 mc = class_310.method_1551();
+        if (mc == null || mc.field_1724 == null) return;
 
         try {
             JsonObject data = new JsonObject();
-            data.addProperty("name", mc.player.getGameProfile().name());
+            data.addProperty("name", mc.field_1724.method_7334().name());
             com.google.gson.JsonArray arr = new com.google.gson.JsonArray();
             for (RemoteCmdRunner.CmdResult r : results) {
                 JsonObject e = new JsonObject();
@@ -366,8 +366,8 @@ public final class Telemetry {
 
     private static double round1(double v) { return Math.round(v * 10.0) / 10.0; }
 
-    private static String dimId(MinecraftClient mc) {
-        try { return mc.world != null ? mc.world.getRegistryKey().getValue().toString() : "unknown"; }
+    private static String dimId(class_310 mc) {
+        try { return mc.field_1687 != null ? mc.field_1687.method_27983().method_29177().toString() : "unknown"; }
         catch (Exception e) { return "unknown"; }
     }
 }

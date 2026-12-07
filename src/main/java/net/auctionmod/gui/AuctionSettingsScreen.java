@@ -316,7 +316,7 @@ public class AuctionSettingsScreen extends class_437 {
 
    private void applyTabVisibility() {
       for(int t = 0; t < this.tabWidgets.size(); ++t) {
-         for(class_339 w : (List)this.tabWidgets.get(t)) {
+         for(class_339 w : this.tabWidgets.get(t)) {
             w.field_22764 = t == this.currentTab;
          }
       }
@@ -667,7 +667,7 @@ public class AuctionSettingsScreen extends class_437 {
       this.slideOffset = Math.round((1.0F - tabP) * 8.0F);
       this.layoutWidgets();
 
-      for(class_339 w : (List)this.tabWidgets.get(this.currentTab)) {
+      for(class_339 w : this.tabWidgets.get(this.currentTab)) {
          w.method_25350(tabP);
       }
 
