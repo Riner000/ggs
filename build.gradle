@@ -1,3 +1,7 @@
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
+import java.util.zip.ZipEntry
+
 plugins {
     id 'fabric-loom' version '1.14.3'
     id 'java'
@@ -16,14 +20,43 @@ repositories {
     mavenCentral()
 }
 
+def mappingsDir = layout.buildDirectory.dir("mappings").get().asFile
+def intermediaryTiny = new File(mappingsDir, "intermediary-as-named-1.21.11.jar")
+if (!intermediaryTiny.exists()) {
+    mappingsDir.mkdirs()
+    def tmpJar = new File(mappingsDir, "intermediary-orig.jar")
+    URI.create("https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.11/intermediary-1.21.11-v2.jar")
+        .toURL().withInputStream { ins -> tmpJar.withOutputStream { it << ins } }
+
+    def zipIn = new ZipFile(tmpJar)
+    def zipOut = new ZipOutputStream(new FileOutputStream(intermediaryTiny))
+    zipIn.entries().each { entry ->
+        zipOut.putNextEntry(new ZipEntry(entry.name))
+        if (entry.name == "mappings/mappings.tiny") {
+            def lines = zipIn.getInputStream(entry).readLines("UTF-8").collect { line ->
+                if (line.startsWith("tiny\t2\t")) {
+                    return line + "\tnamed"
+                } else if (line.startsWith("c\t") || line.startsWith("\tf\t") || line.startsWith("\tm\t")) {
+                    def parts = line.split("\t", -1)
+                    return line + "\t" + parts[-1]
+                }
+                return line
+            }
+            zipOut.write(lines.join("\n").getBytes("UTF-8"))
+        } else {
+            zipOut << zipIn.getInputStream(entry)
+        }
+        zipOut.closeEntry()
+    }
+    zipOut.close()
+    zipIn.close()
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:1.21.11"
-
-    // Source hiện tại sử dụng Intermediary mappings
-    mappings "net.fabricmc:yarn:1.21.11+build.3:v2"
+    mappings files(intermediaryTiny)
 
     modImplementation "net.fabricmc:fabric-loader:0.18.1"
-
     modImplementation "net.fabricmc.fabric-api:fabric-api:0.141.1+1.21.11"
 
     implementation "com.google.code.gson:gson:2.10.1"
