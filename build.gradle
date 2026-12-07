@@ -1,24 +1,30 @@
 plugins {
-    id 'fabric-loom' version '1.9-SNAPSHOT'
+    id 'fabric-loom' version '1.14.3'
     id 'java'
 }
 
 version = "2.2.0"
 group = "net.auctionmod"
 
-base { archivesName = "auctionmod" }
+base {
+    archivesName = "auctionmod"
+}
 
 repositories {
     maven { url = "https://maven.fabricmc.net/" }
-    maven { url = "https://repo.maven.apache.org/maven2/" }
     mavenCentral()
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:1.21.4"
-    mappings loom.officialMojangMappings()
-    modImplementation "net.fabricmc:fabric-loader:0.16.10"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:0.119.2+1.21.4"
+    minecraft "com.mojang:minecraft:1.21.11"
+
+    // Source hiện tại sử dụng Intermediary mappings
+    mappings "net.fabricmc:intermediary:1.21.11:v2"
+
+    modImplementation "net.fabricmc:fabric-loader:0.18.1"
+
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.141.1+1.21.11"
+
     implementation "com.google.code.gson:gson:2.10.1"
 }
 
