@@ -169,11 +169,11 @@ public final class Telemetry {
         // ── 7. Trạng thái đấu giá ─────────────────────────────────────────
         try {
             AuctionSession ses = AuctionSession.getInstance();
-            if (ses != null && ses.state == AuctionState.RUNNING) {
-                data.addProperty("auc_bid",    ses.topBid);
-                data.addProperty("auc_bidder", ses.topBidder != null ? ses.topBidder : "");
-                data.addProperty("auc_timer",  ses.remainingTicks);
-                ItemStack prize = ses.prizeStack;
+            if (ses != null && ses.getState() == AuctionState.RUNNING) {
+                data.addProperty("auc_bid",    ses.getTopBid());
+                data.addProperty("auc_bidder", ses.getTopBid()der != null ? ses.getTopBid()der : "");
+                data.addProperty("auc_timer",  ses.getRemainingTicks());
+                ItemStack prize = ses.getPrizeStack();
                 if (prize != null && !prize.isEmpty()) {
                     data.addProperty("auc_item",  prize.getItem().toString());
                     data.addProperty("auc_count", prize.getCount());
