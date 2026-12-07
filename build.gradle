@@ -6,20 +6,20 @@ plugins {
 version = "2.2.0"
 group = "net.auctionmod"
 
-base {
-    archivesName = "auctionmod"
-}
+base { archivesName = "auctionmod" }
 
 repositories {
     maven { url = "https://maven.fabricmc.net/" }
     mavenCentral()
 }
 
+loom { mixin { useLegacyMixinAp = false } }
+
 dependencies {
-    minecraft "com.mojang:minecraft:1.21.1"
-    mappings "net.fabricmc:yarn:1.21.1+build.3:v2"
-    modImplementation "net.fabricmc:fabric-loader:0.16.5"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:0.102.0+1.21.1"
+    minecraft "com.mojang:minecraft:1.21.4"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:0.16.10"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.119.5+1.21.4"
     implementation "com.google.code.gson:gson:2.10.1"
 }
 
