@@ -19,9 +19,9 @@ jobs:
 
       - name: Build with Gradle
         run: |
-          wget -q https://services.gradle.org/distributions/gradle-8.14.3-bin.zip -O gradle.zip
+          wget -q https://services.gradle.org/distributions/gradle-9.2.1-bin.zip -O gradle.zip
           unzip -q gradle.zip
-          ./gradle-8.14.3/bin/gradle clean build --no-daemon
+          ./gradle-9.2.1/bin/gradle clean build --no-daemon
 
       - uses: actions/upload-artifact@v4
         if: success()
