@@ -227,7 +227,8 @@ public class AuctionSettingsScreen extends class_437 {
       }
 
       for(int i = 0; i < TAB_NAMES.length; ++i) {
-         this.tabs[i] = (SidebarTab)this.method_37063(new SidebarTab(0, 0, 70, 20, TAB_NAMES[i], () -> i == 3 ? this.themeDye() : TAB_ICONS[i], () -> this.currentTab == i, () -> this.switchTab(i)));
+         final int idx = i;
+         this.tabs[idx] = (SidebarTab)this.method_37063(new SidebarTab(0, 0, 70, 20, TAB_NAMES[idx], () -> idx == 3 ? this.themeDye() : TAB_ICONS[idx], () -> this.currentTab == idx, () -> this.switchTab(idx)));
       }
 
       this.closeBtn = (ModernButton)this.method_37063(new ModernButton(0, 0, 70, 18, "Đóng", this::method_25419));

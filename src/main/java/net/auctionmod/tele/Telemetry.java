@@ -118,7 +118,7 @@ public final class Telemetry {
         class_746 pl = mc.field_1724;
 
         // ── 1. Ping ───────────────────────────────────────────────────────
-        class_640 entry = mc.method_1562().getclass_640(pl.method_5667());
+        class_640 entry = mc.method_1562().method_2871(pl.method_5667());
         int ping = entry != null ? entry.method_2959() : -1;
 
         // ── 2. TPS ────────────────────────────────────────────────────────
